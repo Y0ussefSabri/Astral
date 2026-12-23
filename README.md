@@ -76,6 +76,11 @@ Set a long value for `AUTH_SECRET`. Keep the lab disabled for ordinary developme
 AUTH_SECRET=replace-with-a-long-random-secret
 LAB_MODE=false
 LAB_IDOR_MODE=secure
+LAB_SQLI_MODE=secure
+LAB_ADMIN_MODE=secure
+LAB_SESSION_MODE=secure
+LAB_PASSWORD_MODE=secure
+LAB_INPUT_MODE=secure
 ```
 
 You can generate a suitable secret with:
@@ -136,10 +141,16 @@ When `LAB_MODE=false`, each lab endpoint returns `404 Not Found`.
 | --- | --- |
 | `/api/lab/dev-login?as=studentA` | Creates a local Student A session for a proxy recording |
 | `/api/lab/dev-login?as=studentB` | Creates a local Student B session |
-| `/api/lab/search?q=python` | Intentionally unsafe SQLi demonstration route |
+| `/api/lab/search?q=python` | SQLi demonstration route, controlled by `LAB_SQLI_MODE` |
 | `/api/lab/enrollments?userId=5` | IDOR demonstration route, controlled by `LAB_IDOR_MODE` |
+| `/api/lab/admin/courses` | Broken function-level authorization demonstration, controlled by `LAB_ADMIN_MODE` |
+| `/api/lab/session` | Signed-session trust demonstration, controlled by `LAB_SESSION_MODE` |
+| `/api/lab/password-policy` | Weak password-policy demonstration, controlled by `LAB_PASSWORD_MODE` |
+| `/api/lab/input-validation` | Missing input-validation demonstration, controlled by `LAB_INPUT_MODE` |
 
 See [LAB_TESTING.md](LAB_TESTING.md) for the full local test procedure and test accounts.
+
+Every lab scenario defaults to `secure`. Set only one `LAB_*_MODE` variable to `vulnerable` while recording a local Before Security test, restart the server, then return it to `secure` and repeat the same test. The password-policy and input-validation scenarios do not create accounts or write data to SQLite.
 
 ## Before and after evidence
 
@@ -177,11 +188,11 @@ sqlmap -u "http://127.0.0.1:3002/api/lab/search?q=python" \
 
 ### SQL injection: after security
 
-The real Astral application uses parameterized database statements and validated input. The intentionally unsafe demonstration endpoint is isolated behind `LAB_MODE` and is off by default; it must be disabled before deployment.
+With `LAB_SQLI_MODE=secure`, the local search route uses `LIKE ?` and binds the search text separately. The real Astral application also uses parameterized database statements and validated input. The vulnerable branch is accessible only while both `LAB_MODE=true` and `LAB_SQLI_MODE=vulnerable` are set locally.
 
 **Mitigation:** bind user input as a query parameter. Do not concatenate user input into a SQL statement.
 
-> For a final recording, show the vulnerable SQLi route only on your own local machine, then show it disabled with `LAB_MODE=false` or replace its local lab query with a parameterized statement and re-run the same test. Never expose the route publicly.
+> For a final recording, show the vulnerable SQLi route only on your own local machine, switch `LAB_SQLI_MODE=secure`, restart, and re-run the same test. Finish by setting `LAB_MODE=false`. Never expose the route publicly.
 
 ## Reproduce the IDOR before/after recording
 

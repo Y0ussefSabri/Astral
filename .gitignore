@@ -5,4 +5,5 @@ data/*.db-*
 .env.local
 .DS_Store
 *.tsbuildinfo
+tmp/
 

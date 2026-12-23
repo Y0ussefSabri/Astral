@@ -1,6 +1,8 @@
 import bcrypt from "bcryptjs";
 import { getDb, getUserByEmail, getUserById } from "@/lib/db";
 
+type LabMode = "secure" | "vulnerable";
+
 /**
  * This module is for the coursework demonstration only.
  * It must remain disabled outside local development.
@@ -9,8 +11,32 @@ export function labEnabled() {
   return process.env.NODE_ENV !== "production" && process.env.LAB_MODE === "true";
 }
 
+function getLabMode(variable: string): LabMode {
+  return process.env[variable] === "vulnerable" ? "vulnerable" : "secure";
+}
+
 export function idorLabMode() {
-  return process.env.LAB_IDOR_MODE === "vulnerable" ? "vulnerable" : "secure";
+  return getLabMode("LAB_IDOR_MODE");
+}
+
+export function sqliLabMode() {
+  return getLabMode("LAB_SQLI_MODE");
+}
+
+export function adminLabMode() {
+  return getLabMode("LAB_ADMIN_MODE");
+}
+
+export function sessionLabMode() {
+  return getLabMode("LAB_SESSION_MODE");
+}
+
+export function passwordLabMode() {
+  return getLabMode("LAB_PASSWORD_MODE");
+}
+
+export function inputLabMode() {
+  return getLabMode("LAB_INPUT_MODE");
 }
 
 export function seedLabData() {
@@ -35,4 +61,9 @@ export function seedLabData() {
 export function getLabStudent(as: "studentA" | "studentB") {
   const { studentAId, studentBId } = seedLabData();
   return getUserById(as === "studentA" ? studentAId : studentBId)!;
+}
+
+export function getLabAdmin() {
+  seedLabData();
+  return getUserByEmail("admin@astral.local")!;
 }
