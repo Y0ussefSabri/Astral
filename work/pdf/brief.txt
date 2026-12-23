@@ -1,0 +1,94 @@
+           Cybersecurity Basics Project
+           Details
+           Team Members :
+           Create a team of 6 to 7 MEMBERS ONLY !
+
+
+
+           Requirements:
+                Each team chooses ONE of the two options below. Both options are equal in weight and
+                grading.
+                   Option 1 – Organization Security: secure a company's people, devices and network
+                   (setoolkit + Active Directory).
+                   Option 2 – Secure Web Application: build your company's web application, attack it,
+                   then secure it (Burp Suite/ZAP + sqlmap).
+
+
+           Option 1 – Organization Security              OPTION 1
+
+           Act as a Company Manager that is trying to organize and secure his company.
+              1. Choose organization of a specific category ( ex: Finance : Bank, Health : Hospital,… ).
+              2. Identify and List Organization’s Departments ( ex: HR, DEV,… ).
+              3. Identify The assets of your Organization ( ex: Users, Pcs, Mobile, web apps, data,… ).
+              4. Identify each asset is related to which department.
+              5. Categorize the Assets according to Criticality ( ex: Low, Medium, High, Critical,… ).
+              6. Specify which attacks could affect these assets ( ex: HR users could fall for phishing emails ,
+                 easy passwords on pcs could lead to password cracking and database leakage ).
+              7. Apply practically the mentioned attacks as you can ( at least 2 attacks >> “ Must include one
+                 using setoolkit “).
+              8. Identify Mitigation strategies for each asset ( How the organization should protect her assets
+                 from each attack ) ( List them ).
+              9. Use Active Directory as one of the Mitigation Strategies ( Apply your organization data,
+                 assets, OUs and policies on active directory ).
+
+
+
+
+Cybersecurity Basics Project Details                                                                               1
+           Option 2 – Secure Web Application                  OPTION 2
+
+           Act as a Company Manager that is responsible for building his company’s web application and
+           securing it before it goes live.
+
+                Not only web apps: if you want to build and secure another type of software ( ex: mobile
+                app, desktop app, API,… ) that’s fine, but send your idea to us first to discuss and agree on it
+                before starting.
+
+              1. Choose organization of a specific category and the web application it needs ( ex: Finance :
+                 Bank → online banking portal, Health : Hospital → patient appointments portal,… ).
+              2. Build a simple web application for your organization using any language / framework ( ex:
+                 PHP, Node.js, Django, Flask, ASP.NET,… ). It must include at least:
+                     Registration & Login.
+                     At least 2 user roles ( ex: Customer & Admin, Patient & Doctor ) where each role sees
+                     different pages / data.
+                     A database storing your organization’s data.
+                     At least one form that accepts user input ( ex: search, comments, transfer money, book
+                     appointment,… ).
+              3. Identify the assets of your Application ( ex: user accounts, passwords, sessions / cookies,
+                 database, admin panel, API endpoints, server, source code, secret keys,… ).
+              4. Identify each asset is related to which feature / page and which role can access it.
+              5. Specify which attacks could affect these assets ( ex: weak passwords could lead to brute
+                 force on the login page, changing the ID in the URL could show another user’s data, login
+                 form could be vulnerable to SQL injection, sending data over HTTP could leak passwords to
+                 sniffing,… ).
+              6. Apply practically the mentioned attacks on your own application as you can ( at least 2
+                 attacks >> “ Must include one using sqlmap “ and use Burp Suite or OWASP ZAP to intercept
+                 and modify requests ). Run a vulnerability scan on your application before securing it ( ex:
+                 OWASP ZAP scan, Nikto ).
+              7. Identify Mitigation strategies for each asset and apply them in your application ( How the
+                 application should protect its assets from each attack ) ( List them ) ( ex: password hashing,
+                 strong password policy, account lockout or MFA, role checks on the server side, secure
+                 session cookies, prepared statements, HTTPS with a TLS certificate, firewall allowing only
+                 needed ports,… ).
+
+                Rules for Option 2:
+                   Attack only your own application running on your own machine or lab VMs.
+                   Add the link of your source code ( ex: GitHub ) and the scan reports ( before & after ) to
+                   the documentation.
+
+
+
+
+Cybersecurity Basics Project Details                                                                               2
+           Presenting:
+                  Previous requirements should be described in a Documentation.
+                  Practical part should be recorded and uploaded to a drive link then added in the
+                  documentation.
+                  A presentation that describe your whole journey as a Manager in organizing and securing the
+                  company.
+
+
+
+
+Cybersecurity Basics Project Details                                                                            3
+

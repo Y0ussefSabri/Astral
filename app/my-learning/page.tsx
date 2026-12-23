@@ -1,0 +1,7 @@
+import Link from "next/link";
+import { ArrowRight, BookOpen, PlayCircle } from "lucide-react";
+import { redirect } from "next/navigation";
+import Nav from "@/components/Nav";
+import { requireRole } from "@/lib/auth";
+import { listStudentEnrollments } from "@/lib/db";
+export default async function MyLearning() { const session = await requireRole("STUDENT"); if (!session) redirect("/auth?reason=student"); const enrollments = listStudentEnrollments(session.userId); return <><Nav/><main className="my-learning shell"><p className="eyebrow dark">YOUR LEARNING SPACE</p><h1>Welcome back, {session.name.split(" ")[0]}.</h1><p className="learning-intro">Keep building momentum with the skills you chose.</p>{enrollments.length ? <div className="enrollment-grid">{enrollments.map((item) => <article className="enrollment-card" key={item.id}><div className="enrollment-thumb"><BookOpen size={28}/><span>{item.category}</span></div><p className="course-tag">{item.category}</p><h2>{item.title}</h2><p>{item.instructor}</p><div className="enrollment-progress"><span><b>{item.progress}%</b> complete</span><div><i style={{ width: `${item.progress}%` }}/></div></div><Link href="/learn">Continue learning <PlayCircle size={17}/></Link></article>)}</div> : <section className="empty-learning"><BookOpen size={31}/><h2>Your library is waiting.</h2><p>Explore the catalogue and enroll in a course to begin.</p><Link href="/catalog" className="button primary">Explore courses <ArrowRight size={18}/></Link></section>}</main></>; }
